@@ -123,9 +123,8 @@
 
 **青岛诺动**
 
-地址：青岛市高新区秀园路2号科创慧谷科技园
 
-Email：hello@numob.com
+Email：support@numob.com
 
 电话/微信： 176-8643-0767
 

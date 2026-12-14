@@ -16,9 +16,32 @@ Company site http://numob.com
   <script>
     window.location.replace("https://ndok.com");
   </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      color: #666;
+      background: #fff;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid #eee;
+      border-top-color: #42b983;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
 </head>
 <body>
-  <p>正在跳转,如未自动跳转请点击 <a href="https://ndok.com">https://ndok.com</a>。</p>
+  <div class="spinner" aria-hidden="true"></div>
+  <p>Loading…</p>
 </body>
 </html>
 ```
@@ -62,6 +85,7 @@ Docsify 在浏览器端把 .md 渲染成网站
 
 - 采用 `<meta http-equiv="refresh" content="0; url=https://ndok.com">` + `window.location.replace()` 双重兜底
 - 使用 `location.replace` 不写入浏览器历史,用户点返回不会跳回
+- 页面为居中的 loading 旋转动画 + "Loading…" 提示,跳转瞬间展示友好过渡效果
 - `CNAME`(`www.numob.com`)与 `.nojekyll` 保留不变,域名仍解析到 GitHub Pages 后由页面发起跳转
 - 说明:GitHub Pages 为纯静态托管,此为客户端跳转(非服务器端 301),如需标准 301 建议在 DNS/CDN 层(如 Cloudflare Redirect Rules)配置
 ```
